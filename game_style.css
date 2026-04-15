@@ -1,0 +1,268 @@
+/* ===== base ===== */
+* {
+    box-sizing: border-box;
+    font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+}
+
+:root {
+    --bg1: #0f2027;
+    --bg2: #203a43;
+    --bg3: #2c5364;
+
+    --card: rgba(255, 255, 255, 0.96);
+    --border: rgba(255, 255, 255, 0.35);
+    --shadow: 0 18px 45px rgba(0, 0, 0, 0.22);
+
+    --text: rgba(15, 32, 39, 0.92);
+    --muted: rgba(15, 32, 39, 0.62);
+
+    --accent: #2c5364;
+    --accentDark: rgba(15, 32, 39, 0.85);
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    padding: 22px;
+    background:
+            radial-gradient(1200px 600px at 20% 10%, rgba(255,255,255,0.12), transparent 60%),
+            linear-gradient(135deg, var(--bg1), var(--bg2), var(--bg3));
+    color: var(--text);
+}
+
+/* shared card */
+.stuff {
+    background: var(--card);
+    border-radius: 18px;
+    padding: 18px;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border);
+    backdrop-filter: blur(10px);
+}
+
+/* ===== main container ===== */
+.textstuff {
+    max-width: 1100px;
+    margin: 0 auto 16px;
+
+    /* layout:
+       row 1: userstuff spans full width
+       row 2: petstuff left, game-area right
+    */
+    display: grid;
+    grid-template-columns: 340px 1fr;
+    grid-template-areas:
+    "user user"
+    "pet  game";
+    gap: 16px;
+    align-items: start;
+}
+
+/* ===== user card (top) ===== */
+.userstuff {
+    grid-area: user;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+}
+
+.userstuff .bro:first-child {
+    font-weight: 900;
+    font-size: 1.1rem;
+}
+
+.userstuff form {
+    margin: 0;
+}
+
+.userstuff input[type="submit"] {
+    appearance: none;
+    border: 1px solid rgba(15, 32, 39, 0.12);
+    background: rgba(15, 32, 39, 0.06);
+    color: rgba(15, 32, 39, 0.9);
+    padding: 10px 12px;
+    border-radius: 12px;
+    cursor: pointer;
+    font-weight: 750;
+    transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.12s ease;
+}
+
+.userstuff input[type="submit"]:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.10);
+    filter: brightness(1.02);
+}
+
+.userstuff input[type="submit"]:active {
+    transform: translateY(0px);
+}
+
+/* ===== pet stats (left) ===== */
+.petstuff {
+    grid-area: pet;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.bro {
+    font-size: 0.95rem;
+    color: rgba(15, 32, 39, 0.86);
+}
+
+/* name row */
+.petstuff .name {
+    font-weight: 900;
+    font-size: 1.05rem;
+    padding: 10px 12px;
+    border-radius: 14px;
+    background: rgba(15, 32, 39, 0.05);
+    border: 1px solid rgba(15, 32, 39, 0.08);
+}
+
+/* stat rows */
+.petstuff .bro:not(.name) {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 12px;
+    border-radius: 14px;
+    background: rgba(15, 32, 39, 0.04);
+    border: 1px solid rgba(15, 32, 39, 0.08);
+}
+
+.petstuff a {
+    text-decoration: none;
+    font-weight: 900;
+    padding: 6px 10px;
+    border-radius: 999px;
+    background: rgba(44, 83, 100, 0.12);
+    border: 1px solid rgba(44, 83, 100, 0.20);
+    color: var(--accent);
+    min-width: 58px;
+    text-align: center;
+}
+
+/* ===== game stage (right) ===== */
+.game-area {
+    grid-area: game;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.preview-area {
+    position: relative;
+    width: 100%;
+    max-width: 620px;
+    aspect-ratio: 1 / 1;
+    border-radius: 22px;
+    overflow: hidden;
+
+    background:
+            radial-gradient(600px 400px at 50% 25%, rgba(255,255,255,0.55), rgba(255,255,255,0.10) 60%, transparent 70%),
+            linear-gradient(180deg, rgba(44,83,100,0.18), rgba(15,32,39,0.10));
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+    display: grid;
+    place-items: center;
+}
+
+/* ground shadow */
+.preview-area::after {
+    content: "";
+    position: absolute;
+    bottom: 16%;
+    width: 62%;
+    height: 10%;
+    border-radius: 999px;
+    background: rgba(0,0,0,0.14);
+    filter: blur(10px);
+    z-index: 1;
+}
+
+/* layered sprites */
+.body-preview,
+.eyes-preview {
+    position: absolute;
+    height: auto;
+    transform: translateY(6%);
+    transition: transform 0.2s ease;
+    z-index: 2;
+}
+
+.body-preview {
+    width: min(78%, 420px);
+}
+
+.eyes-preview {
+    width: min(55%, 290px);
+}
+
+/* ===== actions (bottom full width) ===== */
+.action-area {
+    max-width: 90%;
+    margin: 0 auto;
+}
+
+#actions {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    padding: 14px;
+    border-radius: 18px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+}
+
+#actions button {
+    border: none;
+    border-radius: 16px;
+    padding: 14px;
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: 850;
+    color: white;
+    background: var(--accent);
+    transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.12s ease;
+}
+
+#actions button:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 10px 22px rgba(44, 83, 100, 0.28);
+    filter: brightness(1.05);
+}
+
+#actions button:active {
+    transform: translateY(0px);
+}
+
+#actions button:nth-child(2) {
+    background: var(--accentDark);
+}
+
+#actions button:nth-child(3) {
+    background: rgba(44, 83, 100, 0.92);
+}
+
+/* ===== responsive ===== */
+@media (max-width: 980px) {
+    .textstuff {
+        grid-template-columns: 1fr;
+        grid-template-areas:
+      "user"
+      "pet"
+      "game";
+    }
+
+    .preview-area {
+        max-width: 520px;
+    }
+
+    #actions {
+        grid-template-columns: 1fr;
+    }
+}
